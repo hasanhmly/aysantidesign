@@ -82,25 +82,60 @@ body.not-ana #pages{padding-top:72px}
 <main id="pages">
 
 <style>
-.stage{position:relative;height:100svh;min-height:520px;background:var(--ink);overflow:hidden;color:#fff}
-.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}
-.slide.on{opacity:1}
-/* Gerçek proje fotoğrafı eklemek için: style="--img:url(foto.jpg)" */
-.slide::before{content:"";position:absolute;inset:-4%;background:var(--img,linear-gradient(45deg,var(--g1),var(--g2)));background-size:cover;background-position:center;transform:scale(1.02);transition:transform 8s linear}
-.slide.on::before{transform:scale(1.1)}
-.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 28%,transparent 62%,rgba(0,0,0,.5))}
-.cap{position:absolute;left:20px;right:20px;bottom:30px;z-index:2;font:300 clamp(15px,2.2vw,22px) var(--f-display);letter-spacing:.14em;text-transform:uppercase;transition:opacity .45s;display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
-.cap.out #capText{opacity:0}
-#capText{transition:opacity .35s}
-.bars{display:flex;gap:8px}
-.bars button{width:42px;height:20px;border:0;background:none;padding:0;cursor:pointer;position:relative}
-.bars button::after{content:"";position:absolute;left:0;right:0;top:8px;height:3px;border-radius:2px;background:rgba(255,255,255,.45);transition:background .3s}
-.bars button.on::after{background:#fff}
-.intro-block{padding:72px 0 80px}
-.intro-block .kicker{margin-bottom:18px}
-.intro-block h1{font-size:clamp(46px,7.6vw,88px);line-height:1;letter-spacing:-.01em;max-width:940px}
-.intro-block h1 span{color:var(--accent-d);font-style:italic}
-.intro-block .lead{margin-top:20px;max-width:560px;font-size:19px;color:var(--ink2)}
+/* Açılış: dev kelime, görüntünün ARKASINDA durur (mix-blend-mode: darken). Koyu nesneler harflerin önüne geçer. */
+.hero2{--bg:#dce8e6;--ghost:#b0c6c3;--panel:#0f1d1c;--panel-2:#172a28;position:relative;isolation:isolate;overflow:hidden;height:100svh;min-height:640px;background:var(--bg);color:var(--ink)}
+.scene,.vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.vid[hidden]{display:none}
+.word{position:absolute;left:0;right:0;top:20vh;z-index:1;text-align:center;font:500 clamp(90px,14.5vw,270px)/.8 var(--f-serif);text-transform:uppercase;letter-spacing:.01em;color:var(--ghost);mix-blend-mode:darken;opacity:0;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 78%,rgba(0,0,0,.6) 92%,rgba(0,0,0,.35) 100%);mask-image:linear-gradient(180deg,#000 0%,#000 78%,rgba(0,0,0,.6) 92%,rgba(0,0,0,.35) 100%);transition:none}
+.is-started .word{opacity:1;letter-spacing:-.02em;transition:opacity 1.6s ease,letter-spacing 2.4s cubic-bezier(.2,.7,.1,1)}
+.is-fanned .word{opacity:0;transition:opacity 1.4s ease}
+.veil{position:absolute;inset:0;z-index:2;pointer-events:none;background:
+ linear-gradient(90deg,color-mix(in srgb,var(--bg) 82%,transparent) 0%,color-mix(in srgb,var(--bg) 40%,transparent) 30%,transparent 44%),
+ linear-gradient(270deg,color-mix(in srgb,var(--bg) 70%,transparent) 0%,transparent 34%),
+ linear-gradient(180deg,color-mix(in srgb,var(--bg) 62%,transparent) 0%,transparent 13%),
+ linear-gradient(0deg,color-mix(in srgb,var(--bg) 55%,transparent) 0%,transparent 26%)}
+.rv{opacity:0;transform:translateY(18px);filter:blur(6px);transition:opacity .9s cubic-bezier(.2,.7,.1,1),transform .9s cubic-bezier(.2,.7,.1,1),filter .9s cubic-bezier(.2,.7,.1,1);transition-delay:calc(var(--d,0)*90ms)}
+.is-revealed .rv{opacity:1;transform:none;filter:none}
+.hero-ui{position:relative;z-index:3;height:100%;display:grid;grid-template-columns:1fr min(400px,34vw);align-items:center;gap:40px;padding:72px max(20px,4vw) 84px}
+.hcopy{max-width:470px;padding-top:76px}
+.eyebrow{display:flex;align-items:center;gap:12px;font:500 11px var(--f-display);letter-spacing:.2em;text-transform:uppercase;color:var(--ink2)}
+.eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
+.hero2 h1{font-size:clamp(44px,5vw,76px);line-height:.95;margin-top:18px}
+.hero2 h1 em{color:var(--accent-d)}
+.lede{margin-top:20px;font-size:15px;max-width:420px;color:var(--ink2)}
+.hero2 .btns{margin-top:28px;align-items:center;gap:22px}
+.link{font:500 15px var(--f-body);color:var(--ink);text-underline-offset:5px}
+.right{display:flex;flex-direction:column;gap:18px;align-self:center}
+.trust{display:flex;align-items:center;gap:14px;font:500 10px var(--f-display);letter-spacing:.18em;text-transform:uppercase;color:var(--ink2)}
+.av{display:flex}
+.av i{width:30px;height:30px;border-radius:50%;border:2px solid var(--bg);margin-left:-9px}
+.av i:first-child{margin-left:0}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:linear-gradient(160deg,var(--panel-2),var(--panel));color:#fff;border-radius:22px;padding:16px;box-shadow:0 30px 60px -22px rgba(15,29,28,.55)}
+.card:nth-child(2){margin-top:18px}
+.card .hd{display:flex;justify-content:space-between;font:500 9px var(--f-display);letter-spacing:.18em;text-transform:uppercase;color:#9fb5b2}
+.thumb{position:relative;aspect-ratio:1;border-radius:14px;margin:12px 0;overflow:hidden}
+.thumb span{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;font:500 10px var(--f-display);letter-spacing:.14em;text-transform:uppercase;background:linear-gradient(180deg,transparent,rgba(0,0,0,.6))}
+.stat{font:400 30px/1 var(--f-serif)}
+.dots{display:flex;gap:5px;margin-top:12px}
+.dots i{width:6px;height:6px;border-radius:50%;background:#456260}
+.dots i:first-child{background:#e2b85a}
+.strip{position:absolute;left:max(20px,4vw);right:max(20px,4vw);bottom:22px;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:12px;font:500 10px var(--f-display);letter-spacing:.18em;text-transform:uppercase;color:var(--ink2)}
+.strip i{font:italic 400 17px var(--f-serif);letter-spacing:0;text-transform:none;color:var(--ink)}
+.pill{border:1px solid var(--line);background:rgba(255,255,255,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:999px;padding:10px 18px;font:500 11px var(--f-display);letter-spacing:.16em;text-transform:uppercase;color:var(--ink);cursor:pointer;transition:background .25s}
+.pill:hover{background:#fff}
+.playpill{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4}
+.playpill[hidden]{display:none}
+/* Yer tutucu sahne: gerçek video gelene kadar */
+.lamp{transform-box:view-box}
+.is-started .lamp{animation:lampIn 1.8s cubic-bezier(.2,.7,.1,1) both,sway 7s 1.8s ease-in-out infinite alternate}
+.is-started .lamp.l2{animation-delay:.25s,2.05s}
+.is-started .lamp.l3{animation-delay:.5s,2.3s}
+.leaf{transform-box:fill-box;transform-origin:50% 100%}
+.is-started .leaf{animation:leafIn 1.7s cubic-bezier(.2,.7,.1,1) both;animation-delay:calc(.4s + var(--k,0)*.09s)}
+@keyframes lampIn{from{transform:translateY(-340px)}to{transform:none}}
+@keyframes sway{from{transform:rotate(-1.2deg)}to{transform:rotate(1.2deg)}}
+@keyframes leafIn{from{transform:scale(.08)}to{transform:none}}
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 .btn{display:inline-flex;align-items:center;gap:12px;text-decoration:none;font:600 17px var(--f-body);letter-spacing:.01em;padding:17px 32px;border:2px solid var(--accent);border-radius:999px;background:var(--accent);color:var(--ink);cursor:pointer;box-shadow:0 10px 24px rgba(37,105,109,.28);transition:background .25s,transform .25s,border-color .25s,color .25s,box-shadow .25s}
 .btn::after{content:"→";font-size:21px;line-height:1;transition:transform .25s}
@@ -108,23 +143,57 @@ body.not-ana #pages{padding-top:72px}
 .btn:hover{background:#a6dcde;border-color:#a6dcde;transform:translateY(-3px);box-shadow:0 14px 28px rgba(37,105,109,.34)}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink);box-shadow:none}
 .btn.ghost:hover{background:var(--ink);color:#fff;border-color:var(--ink);box-shadow:0 14px 28px rgba(23,40,43,.25)}
+.top.light{color:var(--ink)}
+.top.light .dotbtn i{background:var(--ink);box-shadow:0 0 0 7px rgba(23,40,43,.14)}
+.top.light .brand img{box-shadow:0 0 0 2px rgba(23,40,43,.3)}
+@media(max-width:900px){
+ .word{font-size:22vw;top:12vh}
+ .hero2{height:auto;min-height:100svh}
+ .hero-ui{display:flex;flex-direction:column;align-items:stretch;height:auto;padding:46svh 16px 96px;gap:28px}
+ .hcopy{padding-top:0;max-width:none}
+ .right{align-self:stretch}
+ .card:nth-child(2){margin-top:0}
+ .veil{background:linear-gradient(0deg,color-mix(in srgb,var(--bg) 94%,transparent) 0%,color-mix(in srgb,var(--bg) 72%,transparent) 55%,transparent 82%),linear-gradient(180deg,color-mix(in srgb,var(--bg) 60%,transparent) 0%,transparent 12%)}
+ .strip .mid{display:none}
+}
 </style>
-<section class="stage" data-page="ana" aria-label="Seçili projeler">
- <div class="slide on" data-cap="Teknoloji şirketi ofisi | Ankara" style="--g1:#17282b;--g2:#4a7f83"></div>
- <div class="slide" data-cap="Daire iç mekânı | Ankara" style="--g1:#7d5a49;--g2:#c9a592"></div>
- <div class="slide" data-cap="Kafe ve karşılama alanı | Ankara" style="--g1:#25696d;--g2:#85ced1"></div>
- <div class="cap"><span id="capText">Teknoloji şirketi ofisi | Ankara</span><div class="bars" role="group" aria-label="Proje seçimi"><button type="button" class="on" aria-label="1. proje"></button><button type="button" aria-label="2. proje"></button><button type="button" aria-label="3. proje"></button></div></div>
-</section>
-<section class="sec intro-block" data-page="ana">
- <div class="wrap">
-  <div class="kicker">İç mimarlık | Ankara</div>
-  <h1>İç mekânınızı <span>tasarlıyor</span>, üretiyor ve teslim ediyoruz.</h1>
-  <p class="lead">Aysantı Design, konut, ofis ve ticari alanların iç mimarisini projeden uygulamaya tek elden yürütür. Tasarım, uygulama ve üretim aynı ekipte.</p>
-  <div class="btns">
-   <a class="btn" href="#randevu">Randevu al</a>
-   <a class="btn ghost" href="#randevu" data-pick="teklif">Fiyat teklifi iste</a>
+<section class="hero2" id="hero" data-page="ana" aria-label="Aysantı Design">
+ <svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <rect width="1600" height="900" style="fill:var(--bg)"/>
+  <path d="M0 790H1600" stroke="rgba(16,32,31,.12)" stroke-width="2"/>
+  <g class="lamp l1" style="transform-origin:560px 0"><path d="M560 0V250" stroke="#17282b" stroke-width="4"/><path d="M470 345Q470 250 560 250Q650 250 650 345Z" fill="#17282b"/><rect x="552" y="236" width="16" height="22" fill="#17282b"/></g>
+  <g class="lamp l2" style="transform-origin:1030px 0"><path d="M1030 0V175" stroke="#17282b" stroke-width="4"/><path d="M965 275Q965 175 1030 175Q1095 175 1095 275Z" fill="#25696d"/><rect x="1023" y="162" width="14" height="20" fill="#17282b"/></g>
+  <g class="lamp l3" style="transform-origin:800px 0"><path d="M800 0V330" stroke="#17282b" stroke-width="4"/><path d="M720 430Q720 330 800 330Q880 330 880 430Z" fill="#7d5a49"/><rect x="793" y="316" width="14" height="20" fill="#17282b"/></g>
+  <g>
+   <g transform="rotate(-46 1300 720)"><ellipse class="leaf" style="--k:0" cx="1300" cy="560" rx="30" ry="160" fill="#25696d"/></g>
+   <g transform="rotate(-26 1300 720)"><ellipse class="leaf" style="--k:1" cx="1300" cy="500" rx="34" ry="220" fill="#17282b"/></g>
+   <g transform="rotate(-8 1300 720)"><ellipse class="leaf" style="--k:2" cx="1300" cy="480" rx="36" ry="240" fill="#1d4a4d"/></g>
+   <g transform="rotate(12 1300 720)"><ellipse class="leaf" style="--k:3" cx="1300" cy="500" rx="34" ry="220" fill="#17282b"/></g>
+   <g transform="rotate(30 1300 720)"><ellipse class="leaf" style="--k:4" cx="1300" cy="540" rx="32" ry="180" fill="#25696d"/></g>
+   <g transform="rotate(48 1300 720)"><ellipse class="leaf" style="--k:5" cx="1300" cy="580" rx="28" ry="140" fill="#1d4a4d"/></g>
+   <path d="M1236 715H1364L1346 812H1254Z" fill="#7d5a49"/>
+  </g>
+ </svg>
+ <video class="vid" id="heroVideo" muted playsinline preload="auto" crossorigin="anonymous" hidden></video>
+ <div class="word" id="word" aria-hidden="true">Aysantı</div>
+ <div class="veil"></div>
+ <div class="hero-ui">
+  <div class="hcopy">
+   <div class="eyebrow rv" style="--d:1">İç mimarlık | Ankara</div>
+   <h1 class="rv" style="--d:2">İç mekânınızı <em>tasarlıyor</em>, üretiyor ve teslim ediyoruz.</h1>
+   <p class="lede rv" style="--d:3">Konut, ofis ve ticari alanların iç mimarisini projeden uygulamaya tek elden yürütüyoruz.</p>
+   <div class="btns rv" style="--d:4"><a class="btn" href="#randevu">Randevu al</a><a class="link" href="#randevu" data-pick="teklif">Fiyat teklifi iste</a></div>
+  </div>
+  <div class="right">
+   <div class="trust rv" style="--d:5"><span class="av"><i style="background:linear-gradient(135deg,#25696d,#85ced1)"></i><i style="background:linear-gradient(135deg,#7d5a49,#c9a592)"></i><i style="background:linear-gradient(135deg,#b8862a,#e2b85a)"></i><i style="background:linear-gradient(135deg,#17282b,#4a7f83)"></i></span>Tasarımdan üretime tek ekip</div>
+   <div class="cards">
+    <div class="card rv" style="--d:6"><div class="hd"><span>Projeler</span><span>01</span></div><div class="thumb" style="background:linear-gradient(135deg,#25696d,#85ced1)"><span>Konut · Ofis · Ticari</span></div><div class="stat">3 alan</div><div class="dots"><i></i><i></i><i></i></div></div>
+    <div class="card rv" style="--d:7"><div class="hd"><span>Üretim</span><span>02</span></div><div class="thumb" style="background:linear-gradient(135deg,#7d5a49,#c9a592)"><span>Ölçüye göre mobilya</span></div><div class="stat">Tek elden</div><div class="dots"><i></i><i></i><i></i></div></div>
+   </div>
   </div>
  </div>
+ <div class="strip rv" style="--d:8"><span>Mekân <i>Ankara</i></span><span class="mid">Proofis 5 · Yenimahalle</span><button class="pill" id="replay" type="button">↺ Yeniden oynat</button></div>
+ <button class="pill playpill" id="playpill" type="button" hidden>▶ Girişi oynat</button>
 </section>
 
 <style>
@@ -384,7 +453,7 @@ section[id]{scroll-margin-top:64px}
   function onScroll(){
     var h = document.documentElement.scrollHeight - innerHeight;
     prog.style.transform = 'scaleX(' + (h>0 ? Math.min(1, scrollY/h) : 0) + ')';
-    var tp = document.getElementById('top'); if(tp) tp.classList.toggle('solid', cur !== 'ana' || scrollY > innerHeight*0.6);
+    var tp = document.getElementById('top'); if(tp) var solid = (cur !== 'ana' || scrollY > innerHeight*0.6); tp.classList.toggle('solid', solid); tp.classList.toggle('light', !solid);
   }
   addEventListener('scroll', function(){ requestAnimationFrame(onScroll); }, {passive:true});
 
@@ -419,6 +488,7 @@ section[id]{scroll-margin-top:64px}
     window.scrollTo({top:0, behavior:'instant'});
     onScroll();
     prepare(name);
+    if(name === 'ana' && window.heroStart) window.heroStart();
   }
 
   // Perde geçişi: turkuaz ve koyu iki katman soldan girer, sayfa değişir, sağa çıkar
@@ -569,20 +639,63 @@ section[id]{scroll-margin-top:64px}
 </script>
 <script>
 (function(){
-  var slides = document.querySelectorAll('.slide'); if(!slides.length) return;
-  var capBox = document.querySelector('.cap'), capText = document.getElementById('capText');
-  var bars = document.querySelectorAll('.bars button'), i = 0, timer = null;
+  // ---- Ayarlar -------------------------------------------------------
+  var HERO_VIDEO = "";      // Kendi videonuz: "hero.mp4" yazın (boşsa yer tutucu sahne oynar)
+  var REVEAL_AT  = HERO_VIDEO ? 6.0 : 2.4;  // saniye: arayüz bu anda belirir
+  var FAN_OPEN   = 7.0;     // saniye: videoda ana hareket bitince dev yazı silinir
+  // --------------------------------------------------------------------
+  var hero = document.getElementById('hero'); if(!hero) return;
+  var video = document.getElementById('heroVideo'), playpill = document.getElementById('playpill'), replay = document.getElementById('replay');
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function show(n){
-    if(n === i) return;
-    slides[i].classList.remove('on'); bars[i].classList.remove('on');
-    i = n; slides[i].classList.add('on'); bars[i].classList.add('on');
-    capBox.classList.add('out');
-    setTimeout(function(){ capText.textContent = slides[i].dataset.cap; capBox.classList.remove('out'); }, 350);
+  var timers = [], token = 0;
+
+  function clear(){ timers.forEach(clearTimeout); timers = []; }
+  function reveal(){ hero.classList.add('is-revealed'); }
+  function fan(){ if(HERO_VIDEO) hero.classList.add('is-fanned'); }
+
+  function sample(){
+    try{
+      var c = document.createElement('canvas'); c.width = c.height = 1;
+      var x = c.getContext('2d', {willReadFrequently:true});
+      var w = video.videoWidth, h = video.videoHeight; if(!w) return;
+      x.drawImage(video, w*0.94, h*0.12, w*0.04, h*0.04, 0, 0, 1, 1);
+      var d = x.getImageData(0,0,1,1).data;
+      hero.style.setProperty('--bg', 'rgb('+d[0]+','+d[1]+','+d[2]+')');
+      hero.style.setProperty('--ghost', 'rgb('+Math.round(d[0]*.8)+','+Math.round(d[1]*.8)+','+Math.round(d[2]*.8)+')');
+    }catch(e){ /* file:// üzerinde piksel okuma engellenir; CSS değerleri kullanılır */ }
   }
-  function start(){ if(reduce) return; clearInterval(timer); timer = setInterval(function(){ show((i+1) % slides.length); }, 6000); }
-  bars.forEach(function(b,n){ b.addEventListener('click', function(){ show(n); start(); }); });
-  start();
+
+  function startVideo(my){
+    video.hidden = false; video.muted = true; video.src = HERO_VIDEO; video.currentTime = 0;
+    video.onloadeddata = sample;
+    video.ontimeupdate = function(){ if(my!==token) return; if(video.currentTime >= REVEAL_AT) reveal(); if(video.currentTime >= FAN_OPEN) fan(); };
+    video.onended = function(){ reveal(); fan(); };
+    video.onerror = function(){ reveal(); };
+    if(video.readyState >= 2) sample();
+    var p = video.play();
+    if(p && p.catch) p.catch(function(){ playpill.hidden = false; });
+    timers.push(setTimeout(reveal, 12000));
+  }
+
+  window.heroStart = function(){
+    clear(); token++;
+    var my = token;
+    hero.classList.remove('is-revealed','is-fanned','is-started');
+    playpill.hidden = true;
+    void hero.offsetWidth;
+    hero.classList.add('is-started');
+    if(reduce){
+      hero.classList.add('is-revealed');
+      if(HERO_VIDEO){ video.hidden = false; video.src = HERO_VIDEO; video.onloadedmetadata = function(){ try{ video.currentTime = video.duration; }catch(_){} sample(); fan(); }; }
+      return;
+    }
+    if(HERO_VIDEO) startVideo(my);
+    else timers.push(setTimeout(reveal, REVEAL_AT*1000));
+  };
+
+  playpill.addEventListener('click', function(){ playpill.hidden = true; video.muted = true; video.play(); });
+  replay.addEventListener('click', function(){ window.heroStart(); });
+  if(!hero.hidden) window.heroStart();
 })();
 </script>
 </body>
